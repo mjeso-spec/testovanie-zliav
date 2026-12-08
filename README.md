@@ -1,4 +1,13 @@
-# testovanie-zliav
-javascript:(function(){const t=window.getSelection().toString().trim();if(!t){alert("Najprv myšou označ pôvodnú cenu, zľavnenú cenu a percento zľavy.");return;}const pMatch=t.match(/(\d+(?:[.,]\d+)?)\s*%/);const nums=[...t.replace(/\s+(?=\d{3})/g,"").matchAll(/\d+(?:[.,]\d+)?/g)].map(m=>parseFloat(m[0].replace(",","."))).filter(n=>!pMatch||n!==parseFloat(pMatch[1].replace(",",".")));if(nums.length<2){alert("V označenom texte sa nenašli aspoň dve ceny.\nOznačený text: "+t);return;}const orig=Math.max(...nums);const disc=Math.min(...nums);const realPct=((orig-disc)/orig)*100;let msg=`Pôvodná cena: ${orig.toFixed(2)} €\nZľavnená cena: ${disc.toFixed(2)} €\nReálna zľava: ${realPct.toFixed(2)} %`;if(pMatch){const statedPct=parseFloat(pMatch[1].replace(",","."));const diff=Math.abs(realPct-statedPct);msg+=`\nUvedená zľava: ${statedPct} %\n\n`+(diff<=1?"✅ Zľava sedí!":`⚠️ Pozor! Rozdiel je ${diff.toFixed(2)} %.`);}alert(msg);})();
+# Testovanie zliav v e-shopoch
 
-#kod velmi jednoducho overuje zlavy na eshopoch
+Jednoduchý JavaScriptový skript na automatické overenie správnosti výpočtu zliav a percentuálnych hodnôt priamo na stránke produktu v e-shope.
+
+## Návod na spustenie
+
+1. Otvorte v prehliadači stránku konkrétneho zľavneného produktu v e-shope.
+2. Otvorte **Vývojárske nástroje (DevTools)**:
+   * **Windows / Linux:** `F12` alebo `Ctrl + Shift + I`
+   * **macOS:** `Cmd + Option + I` (v Safari najprv povoľte menu *Vývojár* v nastaveniach)
+3. Prepnite sa na kartu **Console** (Konzola).
+4. Skopírujte celý kód zo skriptu v tomto repozitári, vložte ho do konzoly a stlačte `Enter`.
+5. Skript porovná pôvodnú cenu, zľavnenú cenu a uvedenú percentuálnu zľavu a vypíše výsledok kontroly priamo do konzoly.
